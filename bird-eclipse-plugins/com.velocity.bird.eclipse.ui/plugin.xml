@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension point="org.eclipse.ui.menus">
+      <menuContribution locationURI="menu:org.eclipse.ui.main.menu">
+         <menu
+               id="com.velocity.bird.eclipse.ui.menu"
+               label="Bird Management"
+               mnemonic="B">
+            <command
+                  commandId="com.velocity.bird.eclipse.ui.commands.addBird"
+                  label="Add Bird"
+                  style="push"/>
+            <command
+                  commandId="com.velocity.bird.eclipse.ui.commands.addSighting"
+                  label="Add Sighting"
+                  style="push"/>
+            <separator
+                  name="com.velocity.bird.eclipse.ui.separator1"
+                  visible="true"/>
+            <command
+                  commandId="com.velocity.bird.eclipse.ui.commands.showAllBirds"
+                  label="Show All Birds"
+                  style="push"/>
+            <command
+                  commandId="com.velocity.bird.eclipse.ui.commands.showAllSightings"
+                  label="Show All Sightings"
+                  style="push"/>
+         </menu>
+      </menuContribution>
+   </extension>
+   <extension point="org.eclipse.ui.commands">
+      <command id="com.velocity.bird.eclipse.ui.commands.addBird"        name="Add Bird"/>
+      <command id="com.velocity.bird.eclipse.ui.commands.addSighting"    name="Add Sighting"/>
+      <command id="com.velocity.bird.eclipse.ui.commands.showAllBirds"   name="Show All Birds"/>
+      <command id="com.velocity.bird.eclipse.ui.commands.showAllSightings" name="Show All Sightings"/>
+   </extension>
+   <extension point="org.eclipse.ui.handlers">
+      <handler commandId="com.velocity.bird.eclipse.ui.commands.addBird"
+               class="com.velocity.bird.eclipse.ui.handlers.AddBirdHandler"/>
+      <handler commandId="com.velocity.bird.eclipse.ui.commands.addSighting"
+               class="com.velocity.bird.eclipse.ui.handlers.AddSightingHandler"/>
+      <handler commandId="com.velocity.bird.eclipse.ui.commands.showAllBirds"
+               class="com.velocity.bird.eclipse.ui.handlers.ShowAllBirdsHandler"/>
+      <handler commandId="com.velocity.bird.eclipse.ui.commands.showAllSightings"
+               class="com.velocity.bird.eclipse.ui.handlers.ShowAllSightingsHandler"/>
+   </extension>
+   <extension point="org.eclipse.ui.views">
+      <category id="com.velocity.bird.eclipse.ui.category" name="Bird Management"/>
+      <view id="com.velocity.bird.eclipse.ui.views.BirdListView"
+            name="All Birds"
+            category="com.velocity.bird.eclipse.ui.category"
+            class="com.velocity.bird.eclipse.ui.views.BirdListView"/>
+      <view id="com.velocity.bird.eclipse.ui.views.SightingListView"
+            name="All Sightings"
+            category="com.velocity.bird.eclipse.ui.category"
+            class="com.velocity.bird.eclipse.ui.views.SightingListView"/>
+   </extension>
+</plugin>

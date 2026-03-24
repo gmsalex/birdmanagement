@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+    <feature
+      id="com.velocity.bird.eclipse.feature"
+      version="0.0.0">
+        <category name="bird.management"/>
+    </feature>
+    <category-def
+      name="bird.management"
+      label="Bird Management"/>
+</site>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="com.velocity.bird.eclipse.feature"
+      label="Bird Management Feature"
+      version="1.0.0.qualifier"
+      provider-name="Velocity iTest">
+
+   <description>
+      Bird Management Eclipse feature — REST API client and UI plugins.
+   </description>
+
+   <copyright>
+      Copyright (c) 2024 Velocity iTest. All rights reserved.
+   </copyright>
+
+   <license url="">
+      All rights reserved.
+   </license>
+
+   <plugin
+         id="com.velocity.bird.eclipse.core"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+   <plugin
+         id="com.velocity.bird.eclipse.ui"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+</feature>

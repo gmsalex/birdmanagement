@@ -1,0 +1,13 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Bird Management Core
+Bundle-SymbolicName: com.velocity.bird.eclipse.core
+Bundle-Version: 1.0.0.qualifier
+Bundle-Vendor: Velocity iTest
+Require-Bundle: org.eclipse.core.runtime,
+ com.google.gson;bundle-version="2.10.1"
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+Automatic-Module-Name: com.velocity.bird.eclipse.core
+Bundle-ActivationPolicy: lazy
+Export-Package: com.velocity.bird.eclipse.core.model,
+ com.velocity.bird.eclipse.core.service

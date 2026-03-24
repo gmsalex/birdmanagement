@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: bird-postgres
+    environment:
+      POSTGRES_DB: birddb
+      POSTGRES_USER: birduser
+      POSTGRES_PASSWORD: birdpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - bird-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U birduser -d birddb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  bird-service:
+    build:
+      context: ../bird-service
+      dockerfile: Dockerfile
+    container_name: bird-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/birddb
+      SPRING_DATASOURCE_USERNAME: birduser
+      SPRING_DATASOURCE_PASSWORD: birdpass
+    ports:
+      - "8080:8080"
+    networks:
+      - bird-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  bird-network:
+    driver: bridge
